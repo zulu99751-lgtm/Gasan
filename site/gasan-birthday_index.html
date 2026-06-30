@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С днём рождения, Гасан!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Экран загрузки -->
+  <div class="loader" id="loader">
+    <div class="loader__spark"></div>
+    <p class="loader__text">Зажигаем свечи…</p>
+  </div>
+
+  <!-- 3D фон (Three.js) -->
+  <canvas id="scene"></canvas>
+  <!-- Канвас для салюта / конфетти -->
+  <canvas id="fx"></canvas>
+
+  <!-- Прогресс прокрутки -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <p class="hero__eyebrow reveal">30 июня · день, который стоит праздновать</p>
+      <h1 class="hero__title">
+        <span class="line line--1">С дн<span class="accent">i</span>м</span>
+        <span class="line line--2">рождения,</span>
+        <span class="line line--3 name">Гасан!</span>
+      </h1>
+      <p class="hero__sub reveal">Брат, сегодня весь этот свет — для тебя.</p>
+      <div class="hero__actions reveal">
+        <button class="btn btn--primary" id="fireworks-btn">Запустить салют</button>
+        <button class="btn btn--ghost" id="wish-btn">Загадать желание</button>
+      </div>
+      <div class="hero__scroll reveal" aria-hidden="true">
+        <span>листай вниз</span>
+        <span class="hero__arrow"></span>
+      </div>
+    </section>
+
+    <!-- ПОЗДРАВЛЕНИЕ -->
+    <section class="message" id="message">
+      <p class="section__label reveal">Несколько слов</p>
+      <p class="message__text reveal">
+        Гасан, с настоящими друзьями не считают годы — считают моменты, которые
+        невозможно забыть. Спасибо, что ты рядом и в шумные вечера, и в тихие
+        непростые дни. Пусть этот год принесёт тебе крепкое здоровье, спокойную
+        силу и удачу в каждом деле, за которое возьмёшься. А счастье пусть будет
+        не редким гостем, а тем, кто живёт у тебя дома.
+      </p>
+    </section>
+
+    <!-- КАРТОЧКИ С ПОЖЕЛАНИЯМИ -->
+    <section class="wishes" id="wishes">
+      <p class="section__label reveal">Пять пожеланий</p>
+      <h2 class="wishes__title reveal">Этот год — твой</h2>
+      <div class="wishes__grid">
+        <article class="card reveal">
+          <span class="card__glyph">✦</span>
+          <h3>Здоровья</h3>
+          <p>Чтобы тело не подводило, а энергии хватало на все безумные идеи.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__glyph">❖</span>
+          <h3>Успеха</h3>
+          <p>Пусть каждый замысел доходит до финала, а двери открываются сами.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__glyph">❤</span>
+          <h3>Любви</h3>
+          <p>Тёплых людей вокруг и того самого человека, с кем легко молчать.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__glyph">✧</span>
+          <h3>Счастья</h3>
+          <p>Не по праздникам, а каждый обычный вторник без особой причины.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__glyph">◆</span>
+          <h3>Дороги</h3>
+          <p>Новых городов, хороших попутчиков и историй, которые расскажешь нам.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ФИНАЛ -->
+    <section class="finale" id="finale">
+      <h2 class="finale__title reveal">Обнимаю, брат 🤝</h2>
+      <p class="finale__text reveal">С днём рождения. Загадай желание — оно уже в пути.</p>
+      <button class="btn btn--primary reveal" id="finale-btn">Ещё салюта!</button>
+    </section>
+  </main>
+
+  <!-- Всплывающее желание -->
+  <div class="wish-toast" id="wish-toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
